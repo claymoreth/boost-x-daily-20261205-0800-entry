@@ -28,6 +28,12 @@ for (const url of data.posts) {
     process.exit(1);
   }
 }
+// One post per make.fun post: a repeated address would tie two of our posts
+// to the same pool post, and the house refuses that list.
+if (new Set(data.posts).size !== data.posts.length) {
+  console.error('POSTS.json names the same post twice');
+  process.exit(1);
+}
 console.log(`Handing in ${data.posts.length} posts`);
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
